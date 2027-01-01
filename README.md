@@ -25,7 +25,8 @@ code/
 │   └── test_ann.json         # AdvGLUE attack-generalization set
 ├── encoder/
 │   ├── encoder_sst2_experiments.ipynb   # DistilBERT / BERT on SST-2: WARP + LoRA / Full FT
-│   └── encoder_rte_experiments.ipynb    # DistilBERT / BERT on RTE
+│   ├── encoder_rte_experiments.ipynb    # DistilBERT / BERT on RTE
+│   └── encoder_mnli_experiments.ipynb   # DistilBERT on three-class MNLI (Supplementary)
 └── decoder/
     ├── decoder_experiments.ipynb        # GPT-2 / GPT-2-medium / Qwen2.5-0.5B × SST-2 / RTE: WARP + LoRA / Full FT
     └── provit_baseline.ipynb            # PRoViT comparison (Supplementary G)
@@ -110,8 +111,9 @@ Notes:
 sets of [AdvGLUE](https://adversarialglue.github.io/) (Wang et al., 2021),
 redistributed unmodified under the
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license.
-The original (benign) sentences come from the GLUE benchmark (SST-2, RTE);
-please also respect the terms of the original GLUE datasets.
+The original (benign) sentences come from the GLUE benchmark (SST-2, RTE, MNLI);
+the MNLI notebook also draws its remain and general sets from the SNLI test split.
+Please also respect the terms of the original GLUE and SNLI datasets.
 
 If you use these files, please cite AdvGLUE:
 
