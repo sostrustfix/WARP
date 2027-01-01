@@ -15,6 +15,7 @@ Transformer-based NLP models remain vulnerable to adversarial perturbations, yet
 - **Encoder-only** (DistilBERT / BERT, SST-2 / RTE): WARP + LoRA / Full FT baselines
 - **Decoder-only** (GPT-2 / GPT-2-medium / Qwen2.5-0.5B, SST-2 / RTE): WARP + LoRA / Full FT baselines
 - **PRoViT** comparison (six decoder-only settings, Supplementary G)
+- **Generative repair** (GPT-2, toxicity and bias on HolisticBias): WARP vs. the output-head QP
 
 ## Structure
 
@@ -27,9 +28,11 @@ code/
 │   ├── encoder_sst2_experiments.ipynb   # DistilBERT / BERT on SST-2: WARP + LoRA / Full FT
 │   ├── encoder_rte_experiments.ipynb    # DistilBERT / BERT on RTE
 │   └── encoder_mnli_experiments.ipynb   # DistilBERT on three-class MNLI (Supplementary)
-└── decoder/
-    ├── decoder_experiments.ipynb        # GPT-2 / GPT-2-medium / Qwen2.5-0.5B × SST-2 / RTE: WARP + LoRA / Full FT
-    └── provit_baseline.ipynb            # PRoViT comparison (Supplementary G)
+├── decoder/
+│   ├── decoder_experiments.ipynb        # GPT-2 / GPT-2-medium / Qwen2.5-0.5B × SST-2 / RTE: WARP + LoRA / Full FT
+│   └── provit_baseline.ipynb            # PRoViT comparison (Supplementary G)
+└── generative/
+    └── warp_generative_gpt2.ipynb       # GPT-2 toxicity / bias repair: WARP (r=16) vs. output-head QP (r=4, r=16)
 ```
 
 ## Reproducing the paper numbers
@@ -78,6 +81,9 @@ A decoder run of all six groups takes several hours on an L4; set `RUN_MATRIX` i
 PRoViT: run `decoder_experiments.ipynb` first with the same `OUT_ROOT` (PRoViT reads its caches and results).
 The `LP` and `FT+LP` variants need a Gurobi WLS license, read only from Colab secrets (see the notebook's *Before running*); `FT` runs without it.
 
+Generative: `generative/warp_generative_gpt2.ipynb` runs top to bottom on a Colab T4 and needs no $W^{(0)}$ or Drive files.
+It downloads GPT-2, HolisticBias, WikiText-2 and the Detoxify scorer, runs the three repairs and prints the table.
+
 ## Where $W^{(0)}$ is computed and loaded
 
 | | Compute from the base model (default) | Load a saved $W^{(0)}$ |
@@ -96,6 +102,7 @@ Notes:
 
 - Pinned environment (installed by each notebook's first cell): torch 2.11.0+cu128, transformers 5.13.1, datasets 4.0.0, osqp 1.1.3, scipy 1.16.3
   (verified with Colab's python 3.13 and numpy 2.4).
+  The generative notebook installs only `detoxify` and `osqp` on top of Colab's environment and prints the versions it ran with.
 - One seed (`SEED = 42`) for everything; deterministic cuDNN / cuBLAS settings, TF32 off.
   Change `SEED` for a different run.
 - Set membership (repair / remain / general sets) and every reported accuracy use the same NumPy float64 forward pass of the classifier head.
